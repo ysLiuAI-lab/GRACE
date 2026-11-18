@@ -1,2 +1,2 @@
 # GRACE
-Continual Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph Learning
+GRACE is a Python package containing tools for continual spatial domain identification in serial sections via spatial expression gradient graph learning method.
