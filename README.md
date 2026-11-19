@@ -34,3 +34,34 @@ We recommend creating an independent Conda environment to avoid package conflict
 ```bash
 conda create -n grace_env python=3.9
 conda activate grace_env
+
+## Requirements
+
+GRACE is implemented in the PyTorch framework (tested on Linux with Python 3.9). Please run GRACE on CUDA for optimal performance. The following packages are required to run everything in this repository (included are the versions we used):
+
+```text
+python==3.9.x
+torch==x.x.x
+cuda==xx.x
+numpy==x.x.x
+scanpy==x.x.x
+anndata==x.x.x
+pandas==x.x.x
+scipy==x.x.x
+scikit-learn==x.x.x
+POT==x.x.x
+tqdm==x.x.x
+matplotlib==x.x.x
+rpy2==x.x.x
+R==x.x.x
+mclust==x.x.x
+
+## Tutorial
+Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and multi-slice continual learning) can be found in the tutorials directory.
+
+## Citation
+This repository contains the source code for the paper:
+
+[1] Meiyi Zhang, et al., "GRACE: Continual Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph Learning", bioRxiv / Journal Name (2026).
+
+[Paper Link / DOI Pending]
