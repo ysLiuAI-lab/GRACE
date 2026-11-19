@@ -27,3 +27,11 @@ Spatial transcriptomics (ST) enables profiling of gene expression with spatial i
 - **Python**: >= 3.8
 - **Hardware**: A CUDA-enabled GPU with >= 8GB VRAM is recommended for fast training, though CPU execution is supported.
 - **R Environment**: R >= 4.0 (Required for `mclust` downstream clustering).
+
+## Installation Guide
+
+We recommend creating an independent Conda environment to avoid package conflicts:
+
+```bash
+conda create -n grace_env python=3.9
+conda activate grace_env
