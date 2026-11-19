@@ -34,6 +34,7 @@ We recommend creating an independent Conda environment to avoid package conflict
 ```bash
 conda create -n grace_env python=3.9
 conda activate grace_env
+```
 
 ## Requirements
 
@@ -55,6 +56,7 @@ matplotlib==x.x.x
 rpy2==x.x.x
 R==x.x.x
 mclust==x.x.x
+```
 
 ## Tutorial
 Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and multi-slice continual learning) can be found in the tutorials directory.
@@ -65,3 +67,9 @@ This repository contains the source code for the paper:
 [1] Meiyi Zhang, et al., "GRACE: Continual Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph Learning", bioRxiv / Journal Name (2026).
 
 [Paper Link / DOI Pending]
+
+## Data Availability
+The datasets analyzed during the current study are available in the 10X Genomics and SpatialDB repositories.
+
+## License
+This project is covered under the MIT License.
