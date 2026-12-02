@@ -58,29 +58,39 @@ R==4.2.3
 mclust==6.1.1
 ```
 
-```text
-python==3.9.25
-torch==2.6.0+cu124
-cuda==12.4
-numpy==1.26.0
-scipy==1.13.1
-pandas==2.2.3
-scikit-learn==1.6.1
-anndata==0.10.9
-scanpy==1.10.3
-scikit-misc==0.3.1
-h5py==3.13.0
-igraph==0.11.8
-leidenalg==0.10.2
-louvain==0.8.2
-umap-learn==0.5.7
-POT==0.9.7.post1
-matplotlib==3.9.4
-seaborn==0.13.2
-tqdm==4.67.1
-rpy2==3.5.1
-R==4.2.3
-mclust==6.1.1
+## Installation Guide
+
+### 1. Create a Conda Environment
+
+```bash
+conda create -n grace_env python=3.9.25 -y
+conda activate grace_env
+```
+
+### 2. Install PyTorch
+
+Install PyTorch matching your local CUDA version (see the [PyTorch official guide](https://pytorch.org/get-started/locally/)). For CUDA 12.4:
+
+```bash
+pip install torch==2.6.0 torchvision==0.21.0 --index-url [https://download.pytorch.org/whl/cu124](https://download.pytorch.org/whl/cu124)
+```
+
+### 3. Install R and `mclust` (Optional, for `method='mclust'`)
+
+If you plan to use `mclust` clustering, install R 4.2.3 and pin `mclust` to `6.1.1` to ensure compatibility with `rpy2`:
+
+```bash
+conda install -c conda-forge r-base=4.2.3 -y
+Rscript -e "install.packages('remotes', repos='[https://cloud.r-project.org](https://cloud.r-project.org)'); remotes::install_version('mclust', version='6.1.1', repos='[https://cloud.r-project.org](https://cloud.r-project.org)')"
+```
+
+### 4. Install GRACE from Source
+
+```bash
+git clone [https://github.com/zhangmeiyi327/GRACE.git](https://github.com/zhangmeiyi327/GRACE.git)
+cd GRACE
+pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Quick Start
@@ -146,6 +156,8 @@ sc.pl.spatial(adata, color=["GRACE"], title="GRACE Spatial Domains")
 | `radius` | Number of spatial nearest neighbors used during label refinement (`refinement=True`). |
 
 ## Tutorials
+
+Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and multi-slice continual learning) can be found in the [`tutorials/`](./tutorials) directory.
 
 Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and multi-slice continual learning) can be found in the [`tutorials/`](./tutorials) directory.
 
