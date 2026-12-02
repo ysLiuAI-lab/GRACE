@@ -163,7 +163,15 @@ Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and m
 
 ## Data Availability
 
-The datasets analyzed during the current study are available in the [10X Genomics](https://www.10xgenomics.com/datasets) and [SpatialDB](https://www.spatialdb.org/) repositories.
+All public datasets used in this study can be downloaded from the following links:
+
+- **10x Visium Human DLPFC**: http://research.libd.org/spatialLIBD/
+- **10x Visium Human Breast Cancer**: https://support.10xgenomics.com/spatial-gene-expression/datasets
+- **osmFISH Mouse Somatosensory Cortex**: http://linnarssonlab.org/osmFISH/availability/
+- **MERFISH Mouse Hypothalamic**: https://datadryad.org/stash/dataset/doi:10.5061/dryad.8t8s248
+- **STARmap Mouse Primary Visual Cortex**: https://figshare.com/articles/dataset/STARmap_datasets/22565209?file=40038688
+- **Stereo-seq Mouse Embryo**: https://db.cngb.org/stomics/mosta/
+- **Visium HD Human Colorectal Cancer**: https://www.10xgenomics.com/datasets/visium-hd-cytassist-gene-expression-libraries-of-human-crc-v4
 
 ## Citation
 
