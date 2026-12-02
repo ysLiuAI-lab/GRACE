@@ -144,7 +144,6 @@ def train(adata, gradient_epochs, gradient_lr, gradient_hidden_dims, hidden_dims
 
             embeddings = torch.stack([h1, h2], dim=1)  
             contrast_loss_value = contrastive_loss(embeddings, temperature=0.5)
-            contrast_loss_value = contrastive_loss(embeddings, temperature=0.5)
             
             aggregated_embedding = torch.mean(embeddings, dim=1) 
             recon_x_aggregated, recon_adj_aggregated = model.decoder(aggregated_embedding, SNN_final_tensor)
