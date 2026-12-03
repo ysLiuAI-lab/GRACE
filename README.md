@@ -92,7 +92,7 @@ cd GRACE
 pip install -r requirements.txt
 ```
 
-### 5. Install juyter
+### 5. Install jupyter
 
 ```bash
 pip install ipykernel
