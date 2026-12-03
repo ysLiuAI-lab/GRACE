@@ -72,7 +72,7 @@ conda activate grace_env
 Install PyTorch matching your local CUDA version (see the [PyTorch official guide](https://pytorch.org/get-started/locally/)). For CUDA 12.4:
 
 ```bash
-pip install torch==2.6.0 torchvision==0.21.0 --index-url [https://download.pytorch.org/whl/cu124](https://download.pytorch.org/whl/cu124)
+pip install torch==2.6.0 torchvision==0.21.0
 ```
 
 ### 3. Install R and `mclust` (Optional, for `method='mclust'`)
@@ -81,7 +81,7 @@ If you plan to use `mclust` clustering, install R 4.2.3 and pin `mclust` to `6.1
 
 ```bash
 conda install -c conda-forge r-base=4.2.3 -y
-Rscript -e "install.packages('remotes', repos='[https://cloud.r-project.org](https://cloud.r-project.org)'); remotes::install_version('mclust', version='6.1.1', repos='[https://cloud.r-project.org](https://cloud.r-project.org)')"
+Rscript -e "install.packages('remotes', repos='https://cloud.r-project.org'); remotes::install_version('mclust', version='6.1.1', repos='https://cloud.r-project.org')"
 ```
 
 ### 4. Install GRACE from Source
