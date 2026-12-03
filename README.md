@@ -87,7 +87,7 @@ Rscript -e "install.packages('remotes', repos='https://mirrors.tuna.tsinghua.edu
 ### 4. Install GRACE from Source
 
 ```bash
-git clone [https://github.com/zhangmeiyi327/GRACE.git](https://github.com/zhangmeiyi327/GRACE.git)
+git clone https://github.com/zhangmeiyi327/GRACE.git
 cd GRACE
 pip install -r requirements.txt
 pip install -e .
