@@ -75,9 +75,9 @@ Install PyTorch matching your local CUDA version (see the [PyTorch official guid
 pip install torch==2.6.0 torchvision==0.21.0
 ```
 
-### 3. Install R and `mclust` (Optional, for `method='mclust'`)
+### 3. Install R and `mclust`
 
-If you plan to use `mclust` clustering, install R 4.2.3 and pin `mclust` to `6.1.1` to ensure compatibility with `rpy2`:
+Install R 4.2.3 and pin `mclust` to `6.1.1` to ensure compatibility with `rpy2`:
 
 ```bash
 conda install -c conda-forge r-base=4.2.3 -y
