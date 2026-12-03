@@ -97,6 +97,7 @@ pip install -r requirements.txt
 ```bash
 pip install ipykernel
 python -m ipykernel install --user --name grace_env --display-name "grace_env"
+pip install jupyter
 jupyter notebook
 ```
 
