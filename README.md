@@ -81,7 +81,7 @@ If you plan to use `mclust` clustering, install R 4.2.3 and pin `mclust` to `6.1
 
 ```bash
 conda install -c conda-forge r-base=4.2.3 -y
-Rscript -e "install.packages('remotes', repos='https://cloud.r-project.org'); remotes::install_version('mclust', version='6.1.1', repos='https://cloud.r-project.org')"
+Rscript -e "install.packages('remotes', repos='https://mirrors.tuna.tsinghua.edu.cn/CRAN/'); remotes::install_version('mclust', version='6.1.1', repos='https://mirrors.tuna.tsinghua.edu.cn/CRAN/')"
 ```
 
 ### 4. Install GRACE from Source
