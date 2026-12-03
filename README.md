@@ -92,6 +92,14 @@ cd GRACE
 pip install -r requirements.txt
 ```
 
+### 5. Install juyter
+
+```bash
+pip install ipykernel
+python -m ipykernel install --user --name grace_env --display-name "grace_env"
+jupyter notebook
+```
+
 ## Quick Start
 
 ```python
