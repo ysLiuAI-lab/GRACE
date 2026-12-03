@@ -158,8 +158,6 @@ sc.pl.spatial(adata, color=["GRACE"], title="GRACE Spatial Domains")
 
 Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and multi-slice continual learning) can be found in the [`tutorials/`](./tutorials) directory.
 
-Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and multi-slice continual learning) can be found in the [`tutorials/`](./tutorials) directory.
-
 ## Data Availability
 
 All public datasets used in this study can be downloaded from the following links:
