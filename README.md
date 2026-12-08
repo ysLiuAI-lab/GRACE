@@ -108,13 +108,13 @@ jupyter notebook
 import scanpy as sc
 import torch
 import grace_st as grc
-from grace_st.clustering import clustering, calculate_clustering_metrics
 
 # 1. Initialization and Preprocessing
 grc.set_random_seed(2025)
 device = "cuda:0" if torch.cuda.is_available() else "cpu"
 
 adata = sc.read_h5ad("path/to/your_spatial_data.h5ad")
+adata.var_names_make_unique()
 adata = grc.adata_preprocess_hvg(adata, n_top_genes=3000)
 
 # 2. Train GRACE Model
@@ -122,21 +122,21 @@ adata = grc.train(
     adata=adata,
     gradient_epochs=2000,
     gradient_lr=0.01,
-    gradient_hidden_dims=[128],
+    gradient_hidden_dims=[50],
     hidden_dims=[512, 128, 30],
     n_epochs=500,
     lr=1e-4,
     weight_decay=1e-5,
     aug_mode="mild",
     w_recon_exp=10.0,
-    w_contrast=0.05,
-    w_recon_adj=0.05,
+    w_contrast=0.02,
+    w_recon_adj=0.8,
     result_dir="./results",
     device=device,
 )
 
 # 3. Downstream Spatial Clustering
-clustering(adata, n_clusters=7, radius=50, key="GRACE", method="mclust", refinement=True)
+grc.clustering(adata, n_clusters=7, radius=50, key="GRACE", method="mclust", refinement=True)
 
 # 4. Visualization
 sc.pl.spatial(adata, color=["GRACE"], title="GRACE Spatial Domains")
