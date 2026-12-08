@@ -100,9 +100,9 @@ def train(adata, gradient_epochs, gradient_lr, gradient_hidden_dims, hidden_dims
         adata.obs['exp_gradient'] = learned_gradient_np.flatten()
 
     # ==========================================
-    # Phase 2: Graph Construction
+    # Graph Construction
     # ==========================================
-    print("\n[Phase 2] Constructing Graph (SNN)...")
+    print("Constructing Graph (SNN)...")
     
     gradient_adj_coo = construct_gradient_snn(spatial_coords, learned_gradient_np, n_neighbors=6)
     SNN_final_tensor = torch.tensor(gradient_adj_coo.toarray(), dtype=torch.float32, device=device)
@@ -116,9 +116,9 @@ def train(adata, gradient_epochs, gradient_lr, gradient_hidden_dims, hidden_dims
     print("Graph construction complete. Final Adj shape:", adj_fused_tensor.shape)
 
     # ==========================================
-    # Phase 3: Train GAT-AE Network
+    # Phase 2: Train GAT-AE Network
     # ==========================================
-    print("\n[Phase 3] Training GRACE Network...")
+    print("\n[Phase 2] Training GRACE Network...")
     
     input_dim = exp_tensor.shape[1]
     model_dims = [input_dim] + hidden_dims
