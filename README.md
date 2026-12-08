@@ -149,7 +149,7 @@ sc.pl.spatial(adata, color=["GRACE"], title="GRACE Spatial Domains")
 | `adata` | `AnnData` object containing gene expression matrix (`adata.X`) and 2D spatial coordinates (`adata.obsm['spatial']`). |
 | `gradient_epochs` | Maximum training epochs for the Spatial Gradient Network (Phase 1, with early stopping). |
 | `gradient_lr` | Learning rate for the Spatial Gradient Network. |
-| `gradient_hidden_dims` | Hidden layer dimensions for the Spatial Gradient Network (e.g., `[128]`). |
+| `gradient_hidden_dims` | Hidden layer dimensions for the Spatial Gradient Network (e.g., `[50]`). |
 | `hidden_dims` | Hidden layer dimensions for the GAT-AE encoder/decoder (e.g., `[512, 128, 30]`). |
 | `n_epochs` | Number of training epochs for the GAT-AE network (Phase 3). |
 | `lr` | Learning rate for GAT-AE training. |
@@ -190,6 +190,3 @@ All public datasets used in this study can be downloaded from the following link
 ## License
 
 This project is covered under the [**MIT License**](./LICENSE).
-
-## License
-This project is covered under the MIT License.
