@@ -136,7 +136,7 @@ adata = grc.train(
 )
 
 # 3. Downstream Spatial Clustering
-grc.clustering(adata, n_clusters=7, radius=50, key="GRACE", method="mclust", refinement=True)
+grc.clustering(adata, n_clusters=5, radius=50, key="GRACE", method="mclust", refinement=True)
 
 # 4. Visualization
 sc.pl.spatial(adata, color=["GRACE"], title="GRACE Spatial Domains")
