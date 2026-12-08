@@ -126,7 +126,7 @@ def train(adata, gradient_epochs, gradient_lr, gradient_hidden_dims, hidden_dims
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
 
     model.train()
-    t_phase3_start = time.time()
+    t_phase2_start = time.time()
 
     with tqdm(range(n_epochs), desc="GRACE Training", unit="epoch") as tepochs:
         for epoch in tepochs:
@@ -171,9 +171,9 @@ def train(adata, gradient_epochs, gradient_lr, gradient_hidden_dims, hidden_dims
                 'Adj': f"{adj_loss.item():.4f}"
             })
 
-    t_phase3_end = time.time()
-    time_phase3 = t_phase3_end - t_phase3_start
-    train_time = time_phase1 + time_phase3
+    t_phase2_end = time.time()
+    time_phase2 = t_phase2_end - t_phase2_start
+    train_time = time_phase1 + time_phase2
 
     # ==========================================
     # Evaluation & Extraction
