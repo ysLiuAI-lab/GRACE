@@ -115,7 +115,7 @@ def run_continual_pipeline(sequence, patient, data_root, device, gradient_epochs
             metrics_retained = calculate_clustering_metrics(true_labels, pred_labels, clean_eval.obsm["GRACE"])
 
             retained_ari = metrics_retained["ARI"]
-            forgetting_drop = round(fresh_ari - retained_ari, 4)
+            forgetting_drop = round(retained_ari - fresh_ari, 4)
 
             print(f"     [Check] {section_id} | Fresh ARI: {fresh_ari:.4f} -> Retained ARI: {retained_ari:.4f} | Drop: {forgetting_drop:.4f}")
 
