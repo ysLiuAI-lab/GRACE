@@ -91,6 +91,7 @@ Rscript -e "install.packages('remotes', repos='https://mirrors.tuna.tsinghua.edu
 git clone https://github.com/zhangmeiyi327/GRACE.git
 cd GRACE
 pip install -r requirements.txt
+# pip install -e .
 ```
 
 ### 5. Install jupyter
@@ -151,7 +152,7 @@ sc.pl.spatial(adata, color=["GRACE"], title="GRACE Spatial Domains")
 | `gradient_lr` | Learning rate for the Spatial Gradient Network. |
 | `gradient_hidden_dims` | Hidden layer dimensions for the Spatial Gradient Network (e.g., `[50]`). |
 | `hidden_dims` | Hidden layer dimensions for the GAT-AE encoder/decoder (e.g., `[512, 128, 30]`). |
-| `n_epochs` | Number of training epochs for the GAT-AE network (Phase 3). |
+| `n_epochs` | Number of training epochs for the GAT-AE network (Phase 2). |
 | `lr` | Learning rate for GAT-AE training. |
 | `weight_decay` | L2 regularization weight decay for the Adam optimizer. |
 | `aug_mode` | Data augmentation strategy for contrastive learning: `'mild'` or `'aggressive'`. |
@@ -163,6 +164,9 @@ sc.pl.spatial(adata, color=["GRACE"], title="GRACE Spatial Domains")
 | `n_clusters` | Target number of spatial domains in `clustering()`. |
 | `method` | Downstream clustering method: `'mclust'`, `'leiden'`, or `'louvain'`. |
 | `radius` | Number of spatial nearest neighbors used during label refinement (`refinement=True`). |
+| `sequence` | Ordered list of serial slice IDs for `run_continual_pipeline()`. |
+| `ft_epochs` | Number of fine-tuning epochs for subsequent slices in continual learning (e.g., `250`). |
+| `ft_lr` | Fine-tuning learning rate for subsequent slices in continual learning (e.g., `5e-5`). |
 
 ## Tutorials
 
