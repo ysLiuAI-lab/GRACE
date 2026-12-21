@@ -177,6 +177,7 @@ Step-by-step Jupyter Notebook tutorials (e.g., DLPFC, Human Breast Cancer, and m
 All public datasets used in this study can be downloaded from the following links:
 
 - **10x Visium Human DLPFC**: https://research.libd.org/spatialLIBD/
+- **BaristaSeq Mouse Primary Visual Cortex**: https://github.com/bm2-lab/iSTBench/tree/main/Data/BaristaSeq
 - **10x Visium Human Breast Cancer**: https://www.10xgenomics.com/datasets/human-breast-cancer-block-a-section-1-1-standard-1-1-0
 - **osmFISH Mouse Somatosensory Cortex**: http://linnarssonlab.org/osmFISH/availability/
 - **MERFISH Mouse Hypothalamic**: https://datadryad.org/stash/dataset/doi:10.5061/dryad.8t8s248
@@ -188,7 +189,7 @@ All public datasets used in this study can be downloaded from the following link
 
 **This repository contains the source code for the paper:**
 
-[1] Meiyi Zhang, et al., **"GRACE: Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph and Continual Learning"**, *bioRxiv / Journal Name* (2026).  
+[1] Meiyi Zhang, et al., **"GRACE: Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph and Continual Learning"**, *Journal Name* (2026).  
 [Paper Link / DOI Pending]
 
 ## License
