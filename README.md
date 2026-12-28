@@ -189,7 +189,7 @@ All public datasets used in this study can be downloaded from the following link
 
 **This repository contains the source code for the paper:**
 
-[1] Meiyi Zhang, et al., **"GRACE: Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph and Continual Learning"**, Science Advances (Under Review).  
+[1] Meiyi Zhang, et al., **"GRACE: Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph and Continual Learning"**, _Science Advances_ (Under Review).  
 [Paper Link / DOI Pending]
 
 ## License
