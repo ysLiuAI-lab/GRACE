@@ -22,7 +22,7 @@
 
 Spatial transcriptomics (ST) enables profiling of gene expression with spatial information. Accurate identification of spatial domains with similar expression patterns or biological functions is crucial in ST analysis, which requires capturing the spatial continuity of tissue microenvironments. We propose **GRACE**, a novel spatial domain identification framework for serial sections via spatial expression GRAdient graph and Continual lEarning. GRACE integrates a three-dimensional (3D) spatial expression gradient graph to capture continuous biological variations within individual slices, while employing a sequential continual learning paradigm to enforce microenvironmental consistency across adjacent slices. This dual mechanism effectively bridges intra-slice heterogeneity and inter-slice spatial continuity. Extensive benchmarks demonstrate that GRACE achieves superior performance compared to state-of-the-art methods and exhibits strong robustness across diverse ST platforms. Biologically, GRACE identifies invasive stromal niches in breast cancer and reconstructs intercellular communication networks in colorectal cancer, revealing insights missed by previous research. By precisely modeling the spatial continuity of microenvironments, GRACE facilitates new discoveries in elucidating biological mechanisms from 3D tissue contexts.
 
-<img width="1835" height="1319" alt="Figure1-01" src="https://github.com/user-attachments/assets/da5f339f-797b-494b-9925-5c0f938c879d" />
+<img width="2356" height="1804" alt="流程图修改11-01" src="https://github.com/user-attachments/assets/3c21b156-36d2-4c36-9f76-489a9bb740d7" />
 
 
 ## System Requirements
