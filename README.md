@@ -3,7 +3,6 @@
 [![PyPI](https://img.shields.io/badge/PyPI-Coming%20Soon-blue.svg)](https://github.com/zhangmeiyi327/GRACE)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9](https://img.shields.io/badge/python-3.9-blue.svg)](https://www.python.org/downloads/)
-[![DOI](https://img.shields.io/badge/DOI-Pending-blue.svg)](https://zenodo.org/)
 [![DOI](https://img.shields.io/badge/DOI-10.64898%2F2026.12.28.777211-blue)](https://doi.org/10.64898/2026.12.28.777211)
 
 **GRACE** is a Python package containing tools for spatial domain identification in serial sections via spatial expression gradient graph and continual learning method.
