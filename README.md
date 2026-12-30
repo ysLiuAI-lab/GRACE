@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9](https://img.shields.io/badge/python-3.9-blue.svg)](https://www.python.org/downloads/)
 [![DOI](https://img.shields.io/badge/DOI-Pending-blue.svg)](https://zenodo.org/)
+[![DOI](https://img.shields.io/badge/DOI-10.64898%2F2026.12.28.777211-blue)](https://doi.org/10.64898/2026.12.28.777211)
 
 **GRACE** is a Python package containing tools for spatial domain identification in serial sections via spatial expression gradient graph and continual learning method.
 
@@ -190,7 +191,7 @@ All public datasets used in this study can be downloaded from the following link
 **This repository contains the source code for the paper:**
 
 [1] Meiyi Zhang, et al., **"GRACE: Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph and Continual Learning"**, _Science Advances_ (Under Review).  
-[ biorxiv / [https://www.biorxiv.org/content/10.64898/2026.12.28.777211v1]
+[[bioRxiv Preprint](https://www.biorxiv.org/content/10.64898/2026.12.28.777211v1)] | [[DOI: 10.64898/2026.12.28.777211](https://doi.org/10.64898/2026.12.28.777211)]
 
 ## License
 
