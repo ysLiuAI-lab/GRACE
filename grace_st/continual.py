@@ -1,6 +1,7 @@
 import os
 import gc
 import copy
+import numpy as np
 import scanpy as sc
 import pandas as pd
 import torch
@@ -10,12 +11,22 @@ from .train import train, extract_embedding
 from .clustering import clustering, calculate_clustering_metrics
 
 
+def _is_raw_counts(adata):
+    if "log1p" in adata.uns:
+        return False
+    X = adata.X.toarray() if hasattr(adata.X, "toarray") else np.asarray(adata.X)
+    return bool(np.nanmin(X) >= 0 and np.allclose(X, np.round(X)))
+
+
 def run_continual_pipeline(sequence, patient, data_root, device, gradient_epochs, gradient_lr,
                            gradient_hidden_dims, hidden_dims, n_epochs, lr, ft_epochs, ft_lr,
                            weight_decay, aug_mode, w_recon_exp, w_contrast, w_recon_adj,
                            n_clusters=None, seed=2025, result_csv=None):
     if n_clusters is None:
-        n_clusters = 5 if patient == "Br8100" else 7
+        if isinstance(data_root, dict):
+            n_clusters = int(data_root[sequence[0]].obs["Ground_Truth"].dropna().nunique())
+        else:
+            n_clusters = 5 if patient == "Br8100" else 7
 
     ref_hvgs = None
     prev_gat_state = None
@@ -31,21 +42,38 @@ def run_continual_pipeline(sequence, patient, data_root, device, gradient_epochs
         print(f"\n---> Training Slice {step_idx + 1}/{len(sequence)}: {section_id}")
         set_random_seed(seed)
 
-        file_fold = os.path.join(data_root, section_id)
-        adata = sc.read_visium(file_fold, count_file=f"{section_id}_filtered_feature_bc_matrix.h5")
-        adata.var_names_make_unique()
+        if isinstance(data_root, dict):
+            adata = data_root[section_id].copy()
+            adata.var_names_make_unique()
+        else:
+            file_fold = os.path.join(data_root, section_id)
+            adata = sc.read_visium(file_fold, count_file=f"{section_id}_filtered_feature_bc_matrix.h5")
+            adata.var_names_make_unique()
 
-        ann_df = pd.read_csv(os.path.join(file_fold, f"{section_id}_truth.txt"), sep="\t", header=None, index_col=0)
-        ann_df.columns = ["Ground Truth"]
-        adata.obs["Ground_Truth"] = ann_df.loc[adata.obs_names, "Ground Truth"]
+            ann_df = pd.read_csv(os.path.join(file_fold, f"{section_id}_truth.txt"), sep="\t", header=None, index_col=0)
+            ann_df.columns = ["Ground Truth"]
+            adata.obs["Ground_Truth"] = ann_df.loc[adata.obs_names, "Ground Truth"]
+
+        need_norm = _is_raw_counts(adata)
 
         if step_idx == 0:
-            adata = adata_preprocess_hvg(adata, n_top_genes=3000)
-            ref_hvgs = adata.var.index[adata.var["highly_variable"]].tolist()
-            print(f"     [Anchor] Extracted {len(ref_hvgs)} Reference HVGs from {section_id}")
+            if adata.n_vars > 3000:
+                if need_norm:
+                    adata = adata_preprocess_hvg(adata, n_top_genes=3000)
+                else:
+                    sc.pp.highly_variable_genes(adata, n_top_genes=3000)
+                ref_hvgs = adata.var.index[adata.var["highly_variable"]].tolist()
+                print(f"     [Anchor] Extracted {len(ref_hvgs)} Reference HVGs from {section_id}")
+            else:
+                if "highly_variable" in adata.var.columns:
+                    del adata.var["highly_variable"]
+                ref_hvgs = adata.var_names.tolist()
+                if need_norm:
+                    adata = adata_preprocess_align(adata, ref_hvgs=ref_hvgs, do_normalize=True)
+                print(f"     [Anchor] Using all {len(ref_hvgs)} Reference Genes from {section_id}")
         else:
-            adata = adata_preprocess_align(adata, ref_hvgs=ref_hvgs)
-            print(f"     [Align] Reindexed {section_id} to Reference HVGs.")
+            adata = adata_preprocess_align(adata, ref_hvgs=ref_hvgs, do_normalize=need_norm)
+            print(f"     [Align] Reindexed {section_id} to {len(ref_hvgs)} Reference Genes.")
 
         is_finetuning = step_idx > 0
         current_lr = ft_lr if is_finetuning else lr
@@ -62,7 +90,7 @@ def run_continual_pipeline(sequence, patient, data_root, device, gradient_epochs
         )
 
         clustering(adata, n_clusters, radius=50, key="GRACE", method="mclust", start=0.1, end=3.0, increment=0.01, refinement=True)
-        mask = ~adata.obs.isnull().any(axis=1)
+        mask = ~adata.obs["Ground_Truth"].isnull()
         adata_clean = adata[mask, :]
 
         true_labels = adata_clean.obs["Ground_Truth"]
@@ -107,7 +135,7 @@ def run_continual_pipeline(sequence, patient, data_root, device, gradient_epochs
 
             clustering(eval_adata, n_clusters, radius=50, key="GRACE", method="mclust", start=0.1, end=3.0, increment=0.01, refinement=True)
 
-            mask = ~eval_adata.obs.isnull().any(axis=1)
+            mask = ~eval_adata.obs["Ground_Truth"].isnull()
             clean_eval = eval_adata[mask, :]
 
             true_labels = clean_eval.obs["Ground_Truth"]
@@ -115,7 +143,7 @@ def run_continual_pipeline(sequence, patient, data_root, device, gradient_epochs
             metrics_retained = calculate_clustering_metrics(true_labels, pred_labels, clean_eval.obsm["GRACE"])
 
             retained_ari = metrics_retained["ARI"]
-            forgetting_drop = round(retained_ari - fresh_ari, 4)
+            forgetting_drop = round(fresh_ari - retained_ari, 4)
 
             print(f"     [Check] {section_id} | Fresh ARI: {fresh_ari:.4f} -> Retained ARI: {retained_ari:.4f} | Drop: {forgetting_drop:.4f}")
 
@@ -128,7 +156,10 @@ def run_continual_pipeline(sequence, patient, data_root, device, gradient_epochs
 
         if result_csv is not None:
             df_rows = pd.DataFrame([row])
-            write_header = not os.path.exists(result_csv)
-            df_rows.to_csv(result_csv, mode="a", index=False, header=write_header)
+            write_header = (not os.path.exists(result_csv)) or (os.path.getsize(result_csv) == 0)
+            with open(result_csv, mode="a", newline="") as f:
+                df_rows.to_csv(f, index=False, header=write_header)
+                f.flush()
+                os.fsync(f.fileno())
 
     return pd.DataFrame(results_list), slice_memory
