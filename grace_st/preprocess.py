@@ -85,10 +85,11 @@ def construct_gradient_snn(spatial_coords, exp_gradient, n_neighbors=6):
     return adj.tocoo()
 
 
-def adata_preprocess_align(adata, ref_hvgs, target_sum=1e4):
+def adata_preprocess_align(adata, ref_hvgs, target_sum=1e4, do_normalize=True):
     adata = adata.copy()
-    sc.pp.normalize_total(adata, target_sum=target_sum)
-    sc.pp.log1p(adata)
+    if do_normalize:
+        sc.pp.normalize_total(adata, target_sum=target_sum)
+        sc.pp.log1p(adata)
 
     expr_matrix = adata.X.toarray() if sp.issparse(adata.X) else adata.X
     df_expr = pd.DataFrame(expr_matrix, index=adata.obs_names, columns=adata.var_names)
